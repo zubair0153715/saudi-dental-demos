@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zayan Dental Clinics, Riyadh — AI Receptionist Demo</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; }
+  body { background:#f6f4f1; color:#1f2937; min-height:100vh; }
+  .wrap { max-width:720px; margin:0 auto; padding:20px 16px 40px; }
+  .top { background:#fff; border:1px solid #e5e0d8; border-radius:14px; padding:22px 22px 18px; }
+  .pill { display:inline-block; background:#e7f4ef; color:#00664f; font-size:12px; font-weight:700; letter-spacing:.4px; padding:5px 10px; border-radius:20px; margin-bottom:10px; }
+  h1 { font-size:26px; line-height:1.2; }
+  .city { color:#6b7280; font-size:15px; margin-top:4px; }
+  .hook { margin-top:12px; font-size:14.5px; line-height:1.55; color:#374151; }
+  .hook b { color:#00664f; }
+  .site { margin-top:10px; font-size:13.5px; }
+  .site a { color:#008069; font-weight:600; text-decoration:none; }
+  h2 { font-size:17px; margin:26px 0 10px; }
+  .feats { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  @media (max-width:520px){ .feats { grid-template-columns:1fr; } }
+  .feat { background:#fff; border:1px solid #e5e0d8; border-radius:12px; padding:14px; }
+  .feat h3 { font-size:14.5px; color:#00664f; margin-bottom:4px; }
+  .feat p { font-size:13.5px; line-height:1.5; color:#4b5563; }
+  .phone { width:100%; max-width:430px; margin:0 auto; background:#efeae2; border:1px solid #e5e0d8; border-radius:16px; overflow:hidden; box-shadow:0 8px 30px rgba(0,0,0,.08); display:flex; flex-direction:column; height:640px; }
+  .wa-header { background:#008069; color:#fff; padding:11px 14px; display:flex; align-items:center; gap:12px; }
+  .avatar { width:42px; height:42px; border-radius:50%; background:#fff; color:#008069; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; }
+  .wa-header .name { font-size:16px; font-weight:600; }
+  .wa-header .status { font-size:12px; opacity:.9; }
+  .chat { flex:1; overflow-y:auto; padding:16px 12px; display:flex; flex-direction:column; gap:8px; }
+  .msg { max-width:82%; padding:8px 12px; border-radius:10px; font-size:14.5px; line-height:1.45; animation:pop .25s ease; word-wrap:break-word; box-shadow:0 1px 1px rgba(0,0,0,.08); }
+  @keyframes pop { from { opacity:0; transform:translateY(6px);} to { opacity:1; transform:none;} }
+  .msg.bot { background:#fff; align-self:flex-start; border-top-left-radius:2px; }
+  .msg.user { background:#d9fdd3; align-self:flex-end; border-top-right-radius:2px; }
+  .msg .time { display:block; font-size:10.5px; color:#8696a0; text-align:right; margin-top:4px; }
+  .typing { background:#fff; align-self:flex-start; border-radius:10px; border-top-left-radius:2px; padding:12px 16px; display:flex; gap:5px; box-shadow:0 1px 1px rgba(0,0,0,.08); }
+  .typing span { width:7px; height:7px; border-radius:50%; background:#8696a0; animation:blink 1.2s infinite; }
+  .typing span:nth-child(2){ animation-delay:.2s } .typing span:nth-child(3){ animation-delay:.4s }
+  @keyframes blink { 0%,60%,100%{opacity:.3} 30%{opacity:1} }
+  .quick { display:flex; gap:8px; padding:8px 12px; flex-wrap:wrap; background:#f0f2f5; }
+  .quick button { background:#fff; border:1px solid #008069; color:#008069; border-radius:20px; padding:7px 14px; font-size:13.5px; cursor:pointer; }
+  .quick button:active { background:#008069; color:#fff; }
+  .inputbar { display:flex; gap:8px; padding:10px 12px; background:#f0f2f5; align-items:center; }
+  .inputbar input { flex:1; background:#fff; border:1px solid #e5e0d8; border-radius:22px; padding:11px 16px; color:#1f2937; font-size:15px; outline:none; }
+  .inputbar button { width:44px; height:44px; border-radius:50%; border:none; background:#008069; color:#fff; font-size:18px; cursor:pointer; flex-shrink:0; }
+  .book-card { background:#fff; border:1px solid #00806955; border-radius:10px; padding:12px; align-self:flex-start; max-width:88%; font-size:14px; box-shadow:0 1px 1px rgba(0,0,0,.08); }
+  .book-card h4 { color:#008069; margin-bottom:8px; font-size:14px; }
+  .book-card .row { display:flex; justify-content:space-between; gap:14px; padding:3px 0; }
+  .book-card .row span:first-child { color:#6b7280; }
+  .book-card .ok { margin-top:8px; color:#008069; font-weight:600; }
+  .arabic-btn { display:block; margin:10px auto 0; background:#fff; border:1px solid #008069; color:#008069; border-radius:20px; padding:8px 16px; font-size:13.5px; cursor:pointer; }
+  .auto { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  @media (max-width:520px){ .auto { grid-template-columns:1fr; } }
+  .auto-card { background:#fff; border:1px solid #e5e0d8; border-radius:12px; padding:14px; }
+  .auto-card h3 { font-size:14px; color:#00664f; margin-bottom:8px; }
+  .sample { background:#efeae2; border-radius:10px; padding:10px; font-size:13.5px; line-height:1.5; }
+  .sample .who { font-size:11.5px; color:#6b7280; font-weight:700; text-transform:uppercase; letter-spacing:.4px; }
+  .sample .bubble { background:#fff; border-radius:8px; padding:8px 10px; margin-top:6px; }
+  .sample .bubble.me { background:#d9fdd3; }
+  .note { font-size:12.5px; color:#6b7280; margin-top:8px; line-height:1.5; }
+  .footer { margin-top:28px; text-align:center; font-size:13px; color:#6b7280; line-height:1.6; }
+  .footer b { color:#374151; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="pill">LIVE DEMO — SAMPLE AI RECEPTIONIST</span>
+    <h1>Zayan Dental Clinics</h1>
+    <div class="city">Riyadh, Saudi Arabia</div>
+    <p class="hook">Riyadh's top-rated dental clinic by review volume<br>Rated 4.8/5 from 1,698 reviews · internationally accredited · open 9am–11pm</p>
+    <p class="site">Clinic website: <a href="https://zayanclinic.com/">https://zayanclinic.com/</a></p>
+  </div>
+
+  <h2>What this does for your clinic</h2>
+  <div class="feats">
+    <div class="feat"><h3>Missed-call capture</h3><p>Every missed call gets an instant WhatsApp follow-up — no patient lost to a busy line.</p></div>
+    <div class="feat"><h3>Books appointments 24/7</h3><p>Patients book in seconds, day or night, without waiting for the front desk.</p></div>
+    <div class="feat"><h3>Reminders cut no-shows</h3><p>Automatic reminders before every visit, so chairs stay full.</p></div>
+    <div class="feat"><h3>Arabic + English</h3><p>Answers and books in both languages, so no patient is turned away.</p></div>
+  </div>
+
+  <h2>Try it — chat with the AI receptionist</h2>
+  <div class="phone">
+    <div class="wa-header">
+      <div class="avatar">&#129463;</div>
+      <div><div class="name">Zayan Dental Clinics</div><div class="status">online &middot; replies instantly</div></div>
+    </div>
+    <div class="chat" id="chat"></div>
+    <div class="quick" id="quick"></div>
+    <div class="inputbar">
+      <input id="inp" type="text" placeholder="Message" autocomplete="off">
+      <button id="send" aria-label="Send">&#10148;</button>
+    </div>
+  </div>
+  <button class="arabic-btn" id="arabicBtn">Show an Arabic conversation &middot; &#1593;&#1585;&#1590; &#1605;&#1581;&#1575;&#1583;&#1579;&#1577; &#1576;&#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;</button>
+
+  <h2>Also automatic — no staff needed</h2>
+  <div class="auto">
+    <div class="auto-card">
+      <h3>Missed call at 8:40 PM</h3>
+      <div class="sample">
+        <div class="who">System &middot; missed call</div>
+        <div class="bubble">Patient called after hours — no answer.</div>
+        <div class="who" style="margin-top:8px">AI receptionist &middot; sent instantly</div>
+        <div class="bubble me">Hi, this is the AI receptionist at Zayan Dental Clinics — sorry we missed your call. Shall I book you an appointment?</div>
+      </div>
+      <p class="note">Example of the message the system sends automatically after a missed call.</p>
+    </div>
+    <div class="auto-card">
+      <h3>Reminder before the visit</h3>
+      <div class="sample">
+        <div class="who">AI receptionist &middot; sent automatically</div>
+        <div class="bubble me">Reminder: Hi Sara, your appointment at Zayan Dental Clinics, Riyadh is tomorrow. Reply 1 to confirm, or 2 to reschedule.</div>
+        <div class="who" style="margin-top:8px">Patient</div>
+        <div class="bubble">1 — confirmed, thank you!</div>
+      </div>
+      <p class="note">Example reminder the system sends before every appointment.</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    Live demo — sample AI receptionist built for <b>Zayan Dental Clinics</b> by <b>Zubair's AI Automation Agency</b>.<br>
+    This is a demonstration with sample conversation. No real patient data is used.<br>
+    Want this for your clinic? Free 10-minute live demo — $900 setup + $500/month.
+  </div>
+</div>
+
+<script>
+const CLINIC = { name:"Zayan Dental Clinics", city:"Riyadh", location:"As Sulimaniyah, Tahlia St, Riyadh", phone:"+966 55 441 8872" };
+const chat = document.getElementById('chat');
+const quickBox = document.getElementById('quick');
+const inp = document.getElementById('inp');
+let step = 'idle';
+let booking = {};
+let arabicShown = false;
+
+function time(){ const d=new Date(); let h=d.getHours(), m=String(d.getMinutes()).padStart(2,'0'); const ap=h>=12?'PM':'AM'; h=h%12||12; return h+':'+m+' '+ap; }
+function esc(s){ return String(s).replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function addMsg(text, who){
+  const div=document.createElement('div');
+  div.className='msg '+who;
+  div.innerHTML=text+'<span class="time">'+time()+'</span>';
+  chat.appendChild(div); chat.scrollTop=chat.scrollHeight;
+}
+function showTyping(cb, ms){
+  const t=document.createElement('div'); t.className='typing';
+  t.innerHTML='<span></span><span></span><span></span>';
+  chat.appendChild(t); chat.scrollTop=chat.scrollHeight;
+  setTimeout(()=>{ t.remove(); cb(); }, ms||900+Math.random()*700);
+}
+function botSay(text){ showTyping(()=>addMsg(text,'bot')); }
+function setQuick(labels){
+  quickBox.innerHTML='';
+  labels.forEach(l=>{ const b=document.createElement('button'); b.textContent=l;
+    b.onclick=()=>{ sendUser(l); }; quickBox.appendChild(b); });
+}
+function sendUser(text){
+  if(!text.trim()) return;
+  addMsg(esc(text),'user'); inp.value='';
+  handle(text.trim());
+}
+
+function handle(raw){
+  const t = raw.toLowerCase();
+  const isArabic = /[\u0600-\u06FF]/.test(raw);
+
+  // ---- booking flow ----
+  if(step==='ask_name'){ booking.name=raw; step='ask_treatment';
+    botSay('Nice to meet you, '+esc(raw)+'! Which treatment do you need?');
+    setQuick(['Checkup','Cleaning','Whitening','Braces','Implant','Root canal']); return; }
+  if(step==='ask_treatment'){ booking.treatment=raw; step='ask_day';
+    botSay('Got it — <b>'+esc(raw)+'</b>. Which day suits you?');
+    setQuick(['Today','Tomorrow','Saturday','Sunday']); return; }
+  if(step==='ask_day'){ booking.day=raw; step='ask_time';
+    botSay('And what time on <b>'+esc(raw)+'</b>?');
+    setQuick(['10:00 AM','2:00 PM','5:30 PM','7:00 PM']); return; }
+  if(step==='ask_time'){ booking.time=raw; step='idle';
+    showTyping(()=>{
+      const card=document.createElement('div'); card.className='book-card';
+      card.innerHTML='<h4>Appointment Confirmed</h4>'+
+        '<div class="row"><span>Patient</span><b>'+esc(booking.name)+'</b></div>'+
+        '<div class="row"><span>Treatment</span><b>'+esc(booking.treatment)+'</b></div>'+
+        '<div class="row"><span>Day</span><b>'+esc(booking.day)+'</b></div>'+
+        '<div class="row"><span>Time</span><b>'+esc(booking.time)+'</b></div>'+
+        '<div class="row"><span>Clinic</span><b>'+esc(CLINIC.name)+', '+esc(CLINIC.city)+'</b></div>'+
+        '<div class="ok">A reminder will be sent 24 hours before your visit. See you soon!</div>';
+      chat.appendChild(card); chat.scrollTop=chat.scrollHeight;
+      setQuick(['Book another','Talk to human','Timings']);
+    },1200); return; }
+
+  // ---- Arabic input ----
+  if(isArabic){
+    if(/(حجز|موعد)/.test(raw)){
+      step='ask_name';
+      botSay('بالطبع! يمكنني حجز موعدك الآن.<br>ما هو <b>اسمك</b> من فضلك؟');
+      setQuick([]);
+      return;
+    }
+    botSay('أهلاً بك في <b>'+esc(CLINIC.name)+'</b>! أنا سارة، موظفة الاستقبال الذكية. يمكنني حجز موعدك أو الإجابة عن استفساراتك — بالعربية أو الإنجليزية.<br>هل تريد حجز موعد؟');
+    setQuick(['Book appointment','Prices','Timings']);
+    return;
+  }
+
+  // ---- intents (no invented prices or hours — bot checks and confirms) ----
+  if(/(book|appointment|schedule|visit)/.test(t)){
+    step='ask_name'; botSay('Of course! I can book you in right now.<br>What is your <b>name</b>?'); setQuick([]); return; }
+  if(/(price|cost|much|charge|fee)/.test(t)){
+    botSay('The exact fee depends on your treatment — I can confirm it with the front desk and book you in. Which treatment do you need?');
+    setQuick(['Checkup','Cleaning','Whitening','Braces','Implant','Book appointment']); return; }
+  if(/(timing|timings|open|hours|when.*open|close)/.test(t)){
+    botSay("We're open 9am–11pm — I can check the earliest available appointment for you right now. Which day suits you?");
+    setQuick(['Today','Tomorrow','Book appointment']); return; }
+  if(/(where|location|address|direction|map|parking)/.test(t)){
+    botSay('You can find us here:<br><b>'+esc(CLINIC.location)+'</b>');
+    setQuick(['Book appointment','Timings']); return; }
+  if(/(human|staff|receptionist|call me|phone|number|real person)/.test(t)){
+    if(CLINIC.phone){
+      botSay('Of course — our front desk will call you back. You can also reach the clinic directly: <b>'+esc(CLINIC.phone)+'</b>');
+    } else {
+      botSay('Of course — our front desk will call you back within 15 minutes during working hours. Just share your number, or message us through the clinic website.');
+    }
+    setQuick(['Book appointment']); return; }
+  if(/(insurance)/.test(t)){
+    botSay('Share your insurance name and I will ask the front desk to confirm coverage for your treatment.');
+    setQuick(['Book appointment']); return; }
+  if(/(pain|emergency|hurt|urgent|ache)/.test(t)){
+    botSay('I\'m sorry to hear that! Let me check the earliest available slot for you today. Shall I book you in?');
+    setQuick(['Book appointment','Talk to human']); return; }
+  if(/(hi|hello|salam|hey|good morning|good evening)\b/.test(t) && t.length<25){
+    botSay('Hello! Welcome to <b>'+esc(CLINIC.name)+'</b>, '+esc(CLINIC.city)+'.<br>I\'m Sara, the AI receptionist. I can share details, or <b>book your appointment</b> right here.');
+    setQuick(['Book appointment','Prices','Timings']); return; }
+  if(/(thank|shukran|thanks)/.test(t)){
+    botSay('You\'re very welcome! Anything else I can help with?'); setQuick(['Book appointment','Prices']); return; }
+
+  botSay('I can help with <b>appointments</b>, <b>prices</b>, <b>timings</b>, <b>location</b> and <b>insurance</b> — or connect you to the front desk. What do you need?');
+  setQuick(['Book appointment','Prices','Timings','Talk to human']);
+}
+
+document.getElementById('send').onclick=()=>sendUser(inp.value);
+inp.addEventListener('keydown',e=>{ if(e.key==='Enter') sendUser(inp.value); });
+
+document.getElementById('arabicBtn').onclick=()=>{
+  if(arabicShown) return; arabicShown=true;
+  const seq=[
+    ['user','أريد حجز موعد لتنظيف الأسنان'],
+    ['bot','أهلاً بك! بالطبع، يمكنني حجز موعدك الآن. ما هو اسمك من فضلك؟'],
+    ['user','أحمد'],
+    ['bot','تشرفنا بك يا أحمد! أي يوم يناسبك؟'],
+    ['user','غداً بعد الظهر'],
+    ['bot','تم الحجز! موعدك غداً بعد الظهر في '+CLINIC.name+'، '+CLINIC.city+'. سنرسل لك تذكيراً قبل الموعد بـ 24 ساعة. نراك قريباً!']
+  ];
+  let i=0;
+  (function next(){
+    if(i>=seq.length) return;
+    const who=seq[i][0], text=seq[i][1]; i++;
+    if(who==='user'){ addMsg(esc(text),'user'); setTimeout(next, 900); }
+    else { showTyping(()=>{ addMsg(text,'bot'); setTimeout(next, 900); }, 900); }
+  })();
+};
+
+setTimeout(()=>botSay('Hello! Welcome to <b>'+esc(CLINIC.name)+'</b>, '+esc(CLINIC.city)+'.<br>I\'m Sara, the AI receptionist — I reply instantly, 24/7. How can I help?'),600);
+setTimeout(()=>setQuick(['Book appointment','Prices','Timings']),1600);
+</script>
+</body>
+</html>
